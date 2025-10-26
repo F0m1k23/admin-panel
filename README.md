@@ -1,5 +1,72 @@
-# Vue 3 + Vite
+# 📝 Blog Admin Panel (Vue 3 + JSON Server)
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Простое и удобное веб‑приложение для управления постами. Позволяет быстро добавлять, редактировать и удалять записи через админ‑панель.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## 🚀 Технологии
+
+- Vite — быстрый билд
+- Vue 3 — UI
+- Vue Router — маршрутизация
+- Pinia — состояние
+- JSON Server — локальный API
+
+## ⚙️ Быстрый старт
+
+Требуется: Node.js (≥14) и npm.
+
+Клонировать репозиторий и установить зависимости:
+
+```bash
+git clone https://github.com/F0m1k23/admin-panel.git
+cd admin-panel
+npm install
+```
+
+Запустить JSON Server (локальная "база данных"):
+
+```bash
+npx json-server --watch db.json --port 3000
+```
+
+API доступно по адресу:
+http://localhost:3000/posts
+
+Запустить фронтенд:
+
+```bash
+npm run dev
+```
+
+Приложение по умолчанию откроется на:
+http://localhost:5173/
+
+## ✨ Функции
+
+- Добавление постов
+- Редактирование постов
+- Удаление постов
+- Просмотр списка записей
+
+## 📁 Структура проекта
+
+```
+src/
+ ├─ components/   # UI‑компоненты
+ ├─ pages/        # Представления / страницы
+ ├─ store/        # Pinia
+ ├─ router/       # Маршруты
+ └─ App.vue
+db.json           # Данные для JSON Server
+```
+
+## 🤝 Вклад и поддержка
+
+Если проект понравился — оставьте звезду на GitHub. Вклад принимается через pull requests и issues.
+
+## 📄 Лицензия
+
+Укажите нужную лицензию в файле LICENSE (если требуется).
+
+---
+
+Спасибо за использование проекта!
