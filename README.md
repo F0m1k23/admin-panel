@@ -1,72 +1,57 @@
-# 📝 Blog Admin Panel (Vue 3 + JSON Server)
+# Vue Admin Panel
 
-Простое и удобное веб‑приложение для управления постами. Позволяет быстро добавлять, редактировать и удалять записи через админ‑панель.
+Simple admin panel for managing blog posts.
 
-## 🚀 Технологии
+## Stack
 
-- Vite — быстрый билд
-- Vue 3 — UI
-- Vue Router — маршрутизация
-- Pinia — состояние
-- JSON Server — локальный API
+- Vue 3
+- Vue Router
+- Pinia
+- JSON Server
+- Tailwind CSS
 
-## ⚙️ Быстрый старт
+## Quick Start
 
-Требуется: Node.js (≥14) и npm.
-
-Клонировать репозиторий и установить зависимости:
+1. Install dependencies:
 
 ```bash
-git clone https://github.com/F0m1k23/admin-panel.git
-cd admin-panel
 npm install
 ```
 
-Запустить JSON Server (локальная "база данных"):
+2. Start JSON Server:
 
 ```bash
 npx json-server --watch db.json --port 3000
 ```
 
-API доступно по адресу:
-http://localhost:3000/posts
-
-Запустить фронтенд:
+3. Start dev server:
 
 ```bash
 npm run dev
 ```
 
-Приложение по умолчанию откроется на:
-http://localhost:5173/
+Open http://localhost:5173
 
-## ✨ Функции
+## Features
 
-- Добавление постов
-- Редактирование постов
-- Удаление постов
-- Просмотр списка записей
+- Create posts
+- Edit posts
+- Delete posts
+- View posts list
+- Responsive design
+- Mobile-friendly sidebar
 
-## 📁 Структура проекта
+## Project Structure
 
 ```
 src/
- ├─ components/   # UI‑компоненты
- ├─ pages/        # Представления / страницы
- ├─ store/        # Pinia
- ├─ router/       # Маршруты
- └─ App.vue
-db.json           # Данные для JSON Server
+├── pages/          # Pages
+├── layout/         # Layout components
+├── stores/         # Pinia stores
+├── router/         # Routes
+└── style.css       # Styles
 ```
 
-## 🤝 Вклад и поддержка
+## License
 
-Если проект понравился — оставьте звезду на GitHub. Вклад принимается через pull requests и issues.
-
-## 📄 Лицензия
-
-Укажите нужную лицензию в файле LICENSE (если требуется).
-
----
-
-Спасибо за использование проекта!
+MIT

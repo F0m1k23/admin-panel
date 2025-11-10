@@ -1,84 +1,84 @@
 <template>
-  <div
-    class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden mt-8 p-8"
-  >
-    <h2 class="text-2xl font-bold text-gray-800 mb-6">Создать новый пост</h2>
-    <form>
-      <div class="mb-4">
-        <label class="block text-gray-700 font-semibold mb-2" for="title"
+  <div class="max-w-2xl mx-auto space-y-6">
+    <h1 class="text-2xl font-bold text-gray-800">Создать новый пост</h1>
+
+    <form class="card space-y-4" @submit.prevent="createPost">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
           >Заголовок</label
         >
         <input
           type="text"
-          id="title"
           v-model="post.title"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="input-primary"
           placeholder="Введите заголовок поста"
         />
       </div>
-      <div class="mb-4">
-        <label class="block text-gray-700 font-semibold mb-2" for="body"
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
           >Содержание</label
         >
         <textarea
-          id="body"
           v-model="post.body"
           rows="6"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="input-primary"
           placeholder="Введите содержание поста"
         ></textarea>
       </div>
-      <div class="mb-4">
-        <label class="block text-gray-700 font-semibold mb-2" for="author"
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
           >Автор</label
         >
         <input
           type="text"
-          id="author"
           v-model="post.author"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="input-primary"
           placeholder="Введите имя автора"
         />
       </div>
-      <div class="mb-4">
-        <label class="block text-gray-700 font-semibold mb-2" for="category"
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
           >Категория</label
         >
         <input
           type="text"
-          id="category"
           v-model="post.category"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="input-primary"
           placeholder="Введите категорию поста"
         />
       </div>
-      <div class="mb-6">
-        <label class="block text-gray-700 font-semibold mb-2" for="image"
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
           >Изображение (URL)</label
         >
         <input
           type="text"
-          id="image"
           v-model="post.image"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="input-primary"
           placeholder="Введите URL изображения"
         />
       </div>
-      <div class="mb-6">
-        <div class="mb-3">
-          <ul>
-            <li class="text-red-500 mb-1" v-for="err in errorArr" :key="err">
-              {{ err }}
-            </li>
-          </ul>
-        </div>
-        <button
-          @click.prevent="createPost"
-          type="submit"
-          class="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
-        >
-          Создать пост
-        </button>
+
+      <!-- Ошибки -->
+      <div
+        v-if="errorArr.length > 0"
+        class="bg-red-50 border border-red-200 rounded p-3"
+      >
+        <ul class="text-sm text-red-600">
+          <li v-for="err in errorArr" :key="err">{{ err }}</li>
+        </ul>
+      </div>
+
+      <!-- Кнопки -->
+      <div class="flex space-x-3">
+        <button type="submit" class="btn-primary">Создать пост</button>
+        <router-link :to="{ name: 'admin.posts.index' }" class="btn-secondary">
+          Отмена
+        </router-link>
       </div>
     </form>
   </div>
@@ -86,7 +86,10 @@
 
 <script setup>
 import axios from "axios";
-import { onMounted, reactive, ref, watch } from "vue";
+import { reactive, ref, watch } from "vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 const flag = ref(false);
 const errorArr = ref([]);
 const post = reactive({
@@ -96,6 +99,7 @@ const post = reactive({
   image: "",
   category: "",
 });
+
 const validate = () => {
   flag.value = true;
   errorArr.value = [];
@@ -113,26 +117,28 @@ const validate = () => {
 const createPost = () => {
   validate();
   if (errorArr.value.length > 0) {
-    console.log(errorArr.value);
     return;
   }
-  axios.post("http://localhost:3000/posts", post).then((res) => {
-    console.log(res);
-    post.title = "";
-    post.body = "";
-    post.author = "";
-    post.image = "";
-    post.category = "";
 
-    // Очистка ошибок
-    errorArr.value = [];
-  });
+  axios
+    .post("http://localhost:3000/posts", post)
+    .then((res) => {
+      console.log("Пост создан:", res.data);
+      router.push({ name: "admin.posts.index" });
+    })
+    .catch((error) => {
+      console.error("Ошибка создания поста:", error);
+      errorArr.value.push("Ошибка при создании поста. Попробуйте еще раз.");
+    });
 };
+
 defineOptions({
   name: "create",
 });
+
 watch(
-  (post) => {
+  () => post,
+  () => {
     if (flag.value) {
       validate();
       flag.value = false;
@@ -141,6 +147,3 @@ watch(
   { deep: true }
 );
 </script>
-
-<style>
-</style>

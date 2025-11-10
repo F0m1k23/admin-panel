@@ -1,78 +1,64 @@
 <template>
-  <div class="min-h-screen p-6">
-    <!-- Заголовок -->
-    <header class="mb-6">
-      <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
-      <p class="text-gray-500">Общая статистика и последние действия</p>
-    </header>
+  <div class="space-y-6">
+    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
 
-    <!-- Карточки KPI -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-      <div class="bg-white rounded-xl shadow p-4">
-        <p class="text-gray-500 text-sm">Пользователи</p>
-        <h2 class="text-2xl font-bold">1,245</h2>
+    <!-- Простые карточки статистики -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="dashboard-card">
+        <h3 class="text-sm text-gray-500">Пользователи</h3>
+        <p class="text-2xl font-bold">1,245</p>
       </div>
-      <div class="bg-white rounded-xl shadow p-4">
-        <p class="text-gray-500 text-sm">Заказы</p>
-        <h2 class="text-2xl font-bold">320</h2>
+      <div class="dashboard-card">
+        <h3 class="text-sm text-gray-500">Заказы</h3>
+        <p class="text-2xl font-bold">320</p>
       </div>
-      <div class="bg-white rounded-xl shadow p-4">
-        <p class="text-gray-500 text-sm">Доход</p>
-        <h2 class="text-2xl font-bold">$12,430</h2>
+      <div class="dashboard-card">
+        <h3 class="text-sm text-gray-500">Доход</h3>
+        <p class="text-2xl font-bold">$12,430</p>
       </div>
-      <div class="bg-white rounded-xl shadow p-4">
-        <p class="text-gray-500 text-sm">Ошибки</p>
-        <h2 class="text-2xl font-bold text-red-500">3</h2>
+      <div class="dashboard-card">
+        <h3 class="text-sm text-gray-500">Ошибки</h3>
+        <p class="text-2xl font-bold text-red-500">3</p>
       </div>
-    </section>
+    </div>
 
-    <!-- График (заглушка) -->
-    <section class="bg-white rounded-xl shadow p-6 mb-6">
-      <h2 class="text-lg font-bold mb-4">Активность за неделю</h2>
-      <div class="h-40 flex items-center justify-center text-gray-400">
-        Тут будет график 📊
-      </div>
-    </section>
-
-    <!-- Последние действия -->
-    <section class="bg-white rounded-xl shadow p-6">
-      <h2 class="text-lg font-bold mb-4">Последние действия</h2>
-      <table class="w-full text-left border-collapse">
+    <!-- Таблица последних действий -->
+    <div class="card">
+      <h2 class="text-lg font-semibold mb-4 text-gray-800">
+        Последние действия
+      </h2>
+      <table class="table-simple">
         <thead>
-          <tr class="text-gray-500 text-sm border-b">
-            <th class="py-2">Дата</th>
-            <th class="py-2">Событие</th>
-            <th class="py-2">Пользователь</th>
+          <tr>
+            <th>Дата</th>
+            <th>Событие</th>
+            <th>Пользователь</th>
           </tr>
         </thead>
-        <tbody class="text-sm">
-          <tr class="border-b">
-            <td class="py-2">03.10.2025</td>
-            <td class="py-2">Создан заказ</td>
-            <td class="py-2">Иван Иванов</td>
-          </tr>
-          <tr class="border-b">
-            <td class="py-2">02.10.2025</td>
-            <td class="py-2">Добавлен новый пользователь</td>
-            <td class="py-2">Мария Петрова</td>
+        <tbody>
+          <tr>
+            <td>03.10.2025</td>
+            <td>Создан заказ</td>
+            <td>Иван Иванов</td>
           </tr>
           <tr>
-            <td class="py-2">02.10.2025</td>
-            <td class="py-2">Ошибка оплаты</td>
-            <td class="py-2">Неизвестный</td>
+            <td>02.10.2025</td>
+            <td>Добавлен новый пользователь</td>
+            <td>Мария Петрова</td>
+          </tr>
+          <tr>
+            <td>02.10.2025</td>
+            <td>Ошибка оплаты</td>
+            <td>Неизвестный</td>
           </tr>
         </tbody>
       </table>
-    </section>
+    </div>
   </div>
 </template>
-
 
 <script setup>
 defineOptions({
   name: "Index",
 });
 </script>
-
-<style>
-</style>
